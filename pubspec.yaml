@@ -1,0 +1,57 @@
+name: fintech_e_wallet_app
+description: "محفظتي — E-Wallet Flutter App"
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.7.2
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+
+  # --- State Management ---
+  flutter_bloc: ^9.1.0 # Cubit/Bloc state management
+  equatable: ^2.0.7 # Value equality for states
+
+  # --- Networking ---
+  dio: ^5.8.0+1 # HTTP client with interceptors
+  pretty_dio_logger: ^1.4.0 # Debug HTTP logs
+
+  # --- Secure Storage ---
+  flutter_secure_storage: ^9.2.4 # Encrypted key-value storage
+
+  # --- Navigation ---
+  go_router: ^15.1.2 # Declarative routing
+
+  # --- Dependency Injection ---
+  get_it: ^8.0.3 # Service locator
+
+  # --- Localization ---
+  intl: any # i18n formatting (version managed by SDK)
+
+  # --- UI ---
+  google_fonts: ^6.2.1 # Cairo font from Google Fonts
+  cupertino_icons: ^1.0.8 # iOS-style icons
+  flutter_svg: ^2.0.17 # SVG rendering
+  shimmer: ^3.0.0 # Loading shimmer effect
+  cached_network_image: ^3.4.1 # Cache remote images
+
+  # --- Utilities ---
+  image_picker: ^1.1.2 # KYC photo upload
+  uuid: ^4.5.1 # Generate Idempotency-Key headers
+  url_launcher: ^6.3.1 # Open WhatsApp, external links
+  font_awesome_flutter: ^10.9.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/images/
