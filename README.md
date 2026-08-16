@@ -5,9 +5,9 @@ A modern, production-ready FinTech E-Wallet Flutter application built with Clean
 ## 📸 Screenshots
 
 *(Add screenshots of your app here! To add one, drag and drop an image into this file on GitHub)*
-| Login | Home Dashboard | Transaction History | Profile |
-|-------|----------------|---------------------|---------|
-| ![Login](screenshots/1.jpg) | ![Home](screenshots/2.jpg) | ![History](screenshots/3.jpg) | ![Profile](screenshots/4.jpg) |
+| Login | Home Dashboard | Transaction History |
+|-------|----------------|---------------------|
+| ![Login]() | ![Home]() | ![History]() |
 
 ## ✨ Features
 
