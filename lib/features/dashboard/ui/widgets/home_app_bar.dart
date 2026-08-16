@@ -15,7 +15,6 @@ import '../../../../core/theme/app_text_styles.dart';
 class HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
   final VoidCallback onMenuTap;
   final VoidCallback onNotificationTap;
-  final VoidCallback onQrTap;
   final VoidCallback onUserTap;
   final int unreadNotifications;
 
@@ -23,7 +22,6 @@ class HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
     super.key,
     required this.onMenuTap,
     required this.onNotificationTap,
-    required this.onQrTap,
     required this.onUserTap,
     this.unreadNotifications = 0,
   });
@@ -43,57 +41,9 @@ class HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
           padding: const EdgeInsets.symmetric(horizontal: 16),
           child: SizedBox(
             height: 56, // var(--header-height)
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            child: Stack(
+              alignment: Alignment.center,
               children: [
-                // Right Side (RTL) / Left Side (LTR): Menu & Bell
-                Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    _buildIcon(FontAwesomeIcons.bars, onTap: onMenuTap),
-                    const SizedBox(width: 4),
-                    Stack(
-                      clipBehavior: Clip.none,
-                      children: [
-                        GestureDetector(
-                          onTap: onNotificationTap,
-                          child: const Padding(
-                            padding: EdgeInsets.all(8.0),
-                            child: Icon(
-                              FontAwesomeIcons.bell,
-                              color: AppColors.primary,
-                              size: 20,
-                            ),
-                          ),
-                        ),
-                        if (unreadNotifications > 0)
-                          Positioned(
-                            top: 4,
-                            left: 4, // Represents top: -4px, left: -4px relative to the icon padding
-                            child: Container(
-                              width: 16,
-                              height: 16,
-                              decoration: const BoxDecoration(
-                                color: AppColors.accent,
-                                shape: BoxShape.circle,
-                              ),
-                              alignment: Alignment.center,
-                              child: Text(
-                                unreadNotifications > 9 ? '9+' : unreadNotifications.toString(),
-                                style: AppTextStyles.bodyXS.copyWith(
-                                  color: AppColors.white,
-                                  fontSize: 10,
-                                  fontWeight: FontWeight.w700,
-                                  height: 1.0, // Center text properly in small container
-                                ),
-                              ),
-                            ),
-                          ),
-                      ],
-                    ),
-                  ],
-                ),
-
                 // Center: Logo Text
                 RichText(
                   text: TextSpan(
@@ -110,14 +60,66 @@ class HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
                     ],
                   ),
                 ),
-
-                // Left Side (RTL) / Right Side (LTR): QR & User
+                
+                // Left & Right sides
                 Row(
-                  mainAxisSize: MainAxisSize.min,
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    _buildIcon(FontAwesomeIcons.qrcode, onTap: onQrTap),
-                    const SizedBox(width: 4),
-                    _buildIcon(FontAwesomeIcons.circleUser, onTap: onUserTap),
+                    // Right Side (RTL) / Left Side (LTR): Menu & Bell
+                    Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        _buildIcon(FontAwesomeIcons.bars, onTap: onMenuTap),
+                        const SizedBox(width: 4),
+                        Stack(
+                          clipBehavior: Clip.none,
+                          children: [
+                            GestureDetector(
+                              onTap: onNotificationTap,
+                              child: const Padding(
+                                padding: EdgeInsets.all(8.0),
+                                child: Icon(
+                                  FontAwesomeIcons.bell,
+                                  color: AppColors.primary,
+                                  size: 20,
+                                ),
+                              ),
+                            ),
+                            if (unreadNotifications > 0)
+                              Positioned(
+                                top: 4,
+                                left: 4, // Represents top: -4px, left: -4px relative to the icon padding
+                                child: Container(
+                                  width: 16,
+                                  height: 16,
+                                  decoration: const BoxDecoration(
+                                    color: AppColors.accent,
+                                    shape: BoxShape.circle,
+                                  ),
+                                  alignment: Alignment.center,
+                                  child: Text(
+                                    unreadNotifications > 9 ? '9+' : unreadNotifications.toString(),
+                                    style: AppTextStyles.bodyXS.copyWith(
+                                      color: AppColors.white,
+                                      fontSize: 10,
+                                      fontWeight: FontWeight.w700,
+                                      height: 1.0, // Center text properly in small container
+                                    ),
+                                  ),
+                                ),
+                              ),
+                          ],
+                        ),
+                      ],
+                    ),
+
+                    // Left Side (RTL) / Right Side (LTR): User Profile
+                    Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        _buildIcon(FontAwesomeIcons.circleUser, onTap: onUserTap),
+                      ],
+                    ),
                   ],
                 ),
               ],

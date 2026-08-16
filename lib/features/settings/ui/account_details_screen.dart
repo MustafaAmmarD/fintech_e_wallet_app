@@ -54,25 +54,19 @@ class AccountDetailsScreen extends StatelessWidget {
             child: Column(
               children: [
                 AccountInfoRow(label: 'الاسم الكامل', value: profile.fullName),
-                if (profile.englishFullName != null && profile.englishFullName!.isNotEmpty)
-                  AccountInfoRow(label: 'الاسم بالإنجليزية', value: profile.englishFullName!, isLtr: true),
+                AccountInfoRow(label: 'الاسم بالإنجليزية', value: profile.englishFullName?.isNotEmpty == true ? profile.englishFullName! : '-', isLtr: true),
                 AccountInfoRow(label: 'رقم الموبايل', value: profile.displayPhone, isLtr: true),
-                if (profile.accountNumber != null)
-                  AccountInfoRow(label: 'رقم الحساب', value: profile.accountNumber!, isLtr: true),
+                AccountInfoRow(label: 'رقم الحساب', value: profile.accountNumber?.isNotEmpty == true ? profile.accountNumber! : '-', isLtr: true),
                 AccountInfoRow(
                   label: 'البريد الإلكتروني',
-                  value: (profile.email?.isNotEmpty == true) ? profile.email! : 'لا يوجد',
+                  value: (profile.email?.isNotEmpty == true) ? profile.email! : '-',
                   valueColor: (profile.email?.isNotEmpty == true) ? null : AppColors.textLight,
-                  isEdit: true,
+                  isLtr: true,
                 ),
-                if (profile.idNumber != null)
-                  AccountInfoRow(label: 'رقم الهوية', value: profile.idNumber!, isLtr: true),
-                if (profile.dateOfBirth != null)
-                  AccountInfoRow(label: 'تاريخ الميلاد', value: profile.dateOfBirth!, isLtr: true),
-                if (profile.genderAr.isNotEmpty)
-                  AccountInfoRow(label: 'الجنس', value: profile.genderAr),
-                if (profile.maritalStatusAr.isNotEmpty)
-                  AccountInfoRow(label: 'الحالة الاجتماعية', value: profile.maritalStatusAr, showDivider: false),
+                AccountInfoRow(label: 'رقم الهوية', value: profile.idNumber?.isNotEmpty == true ? profile.idNumber! : '-', isLtr: true),
+                AccountInfoRow(label: 'تاريخ الميلاد', value: profile.dateOfBirth?.isNotEmpty == true ? profile.dateOfBirth! : '-', isLtr: true),
+                AccountInfoRow(label: 'الجنس', value: profile.genderAr.isNotEmpty ? profile.genderAr : '-'),
+                AccountInfoRow(label: 'الحالة الاجتماعية', value: profile.maritalStatusAr.isNotEmpty ? profile.maritalStatusAr : '-', showDivider: false),
               ],
             ),
           ),

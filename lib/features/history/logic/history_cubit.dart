@@ -66,7 +66,7 @@ class HistoryCubit extends Cubit<HistoryState> {
         hasReachedMax: isMax,
         filterType: currentState.filterType,
       ));
-    } on ApiException catch (e) {
+    } on ApiException catch (_) {
       // Revert loading flag, don't show full screen error for pagination errors
       emit(currentState.copyWith(isFetchingMore: false));
     } catch (_) {

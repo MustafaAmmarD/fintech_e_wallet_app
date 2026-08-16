@@ -4,6 +4,10 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_text_styles.dart';
 
+import 'package:flutter_bloc/flutter_bloc.dart';
+import '../../../dashboard/logic/wallet_cubit.dart';
+import '../../../dashboard/logic/wallet_state.dart';
+
 class TransferAmountSection extends StatelessWidget {
   final TextEditingController amountController;
   final String selectedCurrency;
@@ -132,7 +136,26 @@ class TransferAmountSection extends StatelessWidget {
               const SizedBox(width: 6),
               Text('رصيدي', style: AppTextStyles.bodyXS.copyWith(color: AppColors.textSecondary)),
               const SizedBox(width: 6),
-              Text('0.00 ر.ي', style: AppTextStyles.bodyXS.copyWith(fontWeight: FontWeight.w700, color: AppColors.primary)),
+              BlocBuilder<WalletCubit, WalletState>(
+                builder: (context, state) {
+                  double balance = 0.0;
+                  if (state is DashboardLoaded) {
+                    final wallet = state.wallets.firstWhere(
+                      (w) => w.currency == selectedCurrency,
+                      orElse: () => state.wallets.first,
+                    );
+                    balance = wallet.balance;
+                  }
+                  return Text(
+                    '${balance.toStringAsFixed(2)} $displayCurrency',
+                    style: AppTextStyles.bodyXS.copyWith(
+                      fontWeight: FontWeight.w700, 
+                      color: AppColors.primary,
+                      fontFamily: 'Inter',
+                    ),
+                  );
+                },
+              ),
             ],
           ),
         ),

@@ -3,7 +3,7 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_text_styles.dart';
-import '../../../transfer/ui/widgets/transfer_bottom_sheet.dart';
+
 import 'package:go_router/go_router.dart';
 import '../../../../core/l10n/generated/app_localizations.dart';
 
@@ -27,7 +27,7 @@ class ServicesGrid extends StatelessWidget {
         'title': l10n.transfer,
         'icon': FontAwesomeIcons.moneyBillTransfer,
         'onTap': () {
-          TransferBottomSheet.show(context);
+          context.push('/transfer');
         },
       },
       {
@@ -41,7 +41,9 @@ class ServicesGrid extends StatelessWidget {
         'title': l10n.purchaseServices,
         'icon': FontAwesomeIcons.cartShopping,
         'onTap': () {
-          // Open purchases
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(content: Text('قريباً — هذه الخدمة قيد التطوير')),
+          );
         },
       },
       {
@@ -55,37 +57,37 @@ class ServicesGrid extends StatelessWidget {
         'title': l10n.cashWithdrawal,
         'icon': FontAwesomeIcons.moneyBillWave,
         'onTap': () {
-          // Cash withdrawal
+          context.push('/withdrawal');
         },
       },
       {
-        'title': l10n.buyCredit,
-        'icon': FontAwesomeIcons.simCard,
+        'title': l10n.exchange,
+        'icon': FontAwesomeIcons.rightLeft,
         'onTap': () {
-          // Balance and bundles
+          context.push('/exchange'); // Will navigate to ExchangeScreen later
         },
       },
-      {
+     /* {
         'title': l10n.bankTransfer,
         'icon': FontAwesomeIcons.buildingColumns,
         'onTap': () {
           // Banks and wallets
         },
-      },
-      {
+      },*/
+     /* {
         'title': l10n.donations,
         'icon': FontAwesomeIcons.handHoldingHeart,
         'onTap': () {
           // Donations
         },
-      },
-      {
+      },*/
+     /* {
         'title': l10n.eCards,
         'icon': FontAwesomeIcons.creditCard,
         'onTap': () {
           // Electronic cards
         },
-      },
+      },*/
     ];
 
     return Column(
@@ -103,25 +105,25 @@ class ServicesGrid extends StatelessWidget {
           ),
         ),
 
-        // 2-Column Grid
+        // 2-Column Grid using Wrap for faster layout than shrinkWrapped GridView
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16),
-          child: GridView.builder(
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
-            itemCount: services.length,
-            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: 2,
-              crossAxisSpacing: 8,
-              mainAxisSpacing: 8,
-              childAspectRatio: 1.4, // Approximation of width/height ratio from padding
-            ),
-            itemBuilder: (context, index) {
-              final service = services[index];
-              return _buildServiceItem(
-                service['title'] as String,
-                service['icon'] as IconData,
-                service['onTap'] as VoidCallback,
+          child: LayoutBuilder(
+            builder: (context, constraints) {
+              final double itemWidth = (constraints.maxWidth - 8) / 2;
+              return Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: services.map((service) {
+                  return SizedBox(
+                    width: itemWidth,
+                    child: _buildServiceItem(
+                      service['title'] as String,
+                      service['icon'] as IconData,
+                      service['onTap'] as VoidCallback,
+                    ),
+                  );
+                }).toList(),
               );
             },
           ),

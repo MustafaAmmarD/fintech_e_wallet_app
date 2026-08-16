@@ -20,7 +20,7 @@ class KycRepository {
         // Many backends return 404 if no KYC record exists for user
         return KycStatusModel(status: KycStatus.notUploaded);
       }
-      throw ApiException.fromResponse(e.response?.statusCode, e.response?.data);
+      throw ApiException.fromDioError(e);
     } catch (e) {
       throw ApiException(message: 'حدث خطأ أثناء جلب حالة التحقق من الهوية: $e');
     }
@@ -44,7 +44,7 @@ class KycRepository {
         data: formData,
       );
     } on DioException catch (e) {
-      throw ApiException.fromResponse(e.response?.statusCode, e.response?.data);
+      throw ApiException.fromDioError(e);
     } catch (e) {
       throw ApiException(message: 'حدث خطأ أثناء رفع المستندات: $e');
     }

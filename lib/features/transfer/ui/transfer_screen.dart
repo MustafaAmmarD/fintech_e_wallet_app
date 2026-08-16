@@ -10,7 +10,6 @@ import '../logic/transfer_state.dart';
 import 'widgets/transfer_amount_section.dart';
 import 'widgets/transfer_phone_section.dart';
 import 'transfer_preview_screen.dart';
-import 'transfer_result_screen.dart';
 
 /// ============================================================
 /// TransferScreen — Send Money (Phase C)
@@ -74,10 +73,6 @@ class _TransferScreenState extends State<TransferScreen> {
               value: context.read<TransferCubit>(),
               child: TransferPreviewScreen(preview: state.preview),
             ),
-          ));
-        } else if (state is TransferSuccess) {
-          Navigator.of(context).pushReplacement(MaterialPageRoute(
-            builder: (_) => TransferResultScreen(result: state.result),
           ));
         } else if (state is TransferError) {
           ScaffoldMessenger.of(context).showSnackBar(

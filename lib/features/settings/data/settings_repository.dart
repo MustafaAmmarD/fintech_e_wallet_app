@@ -16,7 +16,7 @@ class SettingsRepository {
       final response = await _apiClient.dio.get(ApiConstants.profile);
       return UserProfileModel.fromJson(response.data);
     } on DioException catch (e) {
-      throw ApiException.fromResponse(e.response?.statusCode, e.response?.data);
+      throw ApiException.fromDioError(e);
     } catch (e) {
       throw ApiException(message: 'حدث خطأ أثناء جلب بيانات الحساب: $e');
     }
@@ -29,7 +29,7 @@ class SettingsRepository {
       final List<dynamic> data = response.data;
       return data.map((json) => TransactionLimitModel.fromJson(json)).toList();
     } on DioException catch (e) {
-      throw ApiException.fromResponse(e.response?.statusCode, e.response?.data);
+      throw ApiException.fromDioError(e);
     } catch (e) {
       throw ApiException(message: 'حدث خطأ أثناء جلب السقوف: $e');
     }
@@ -43,7 +43,7 @@ class SettingsRepository {
     } on DioException catch (e) {
       // 404 means no settings set yet — use defaults
       if (e.response?.statusCode == 404) return const PrivacySettingsModel(showFullName: true);
-      throw ApiException.fromResponse(e.response?.statusCode, e.response?.data);
+      throw ApiException.fromDioError(e);
     } catch (e) {
       throw ApiException(message: 'حدث خطأ أثناء جلب إعدادات الخصوصية: $e');
     }
@@ -57,7 +57,7 @@ class SettingsRepository {
         data: {'showFullName': showFullName},
       );
     } on DioException catch (e) {
-      throw ApiException.fromResponse(e.response?.statusCode, e.response?.data);
+      throw ApiException.fromDioError(e);
     } catch (e) {
       throw ApiException(message: 'حدث خطأ أثناء تحديث إعدادات الخصوصية: $e');
     }
@@ -77,7 +77,7 @@ class SettingsRepository {
         },
       );
     } on DioException catch (e) {
-      throw ApiException.fromResponse(e.response?.statusCode, e.response?.data);
+      throw ApiException.fromDioError(e);
     } catch (e) {
       throw ApiException(message: 'حدث خطأ أثناء تغيير كلمة المرور: $e');
     }

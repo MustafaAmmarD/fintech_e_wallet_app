@@ -14,6 +14,7 @@ import 'widgets/dashboard_drawer.dart';
 import 'widgets/home_app_bar.dart';
 import 'widgets/recent_transactions.dart';
 import 'widgets/services_grid.dart';
+import '../../../../core/widgets/app_shimmer.dart';
 
 /// ============================================================
 /// DashboardScreen — Main Home Screen (Orchestrator)
@@ -23,9 +24,14 @@ import 'widgets/services_grid.dart';
 /// and delegating visual chunks to the `widgets/` folder.
 /// ============================================================
 
-class DashboardScreen extends StatelessWidget {
-  DashboardScreen({super.key});
+class DashboardScreen extends StatefulWidget {
+  const DashboardScreen({super.key});
 
+  @override
+  State<DashboardScreen> createState() => _DashboardScreenState();
+}
+
+class _DashboardScreenState extends State<DashboardScreen> {
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
 
   @override
@@ -44,13 +50,10 @@ class DashboardScreen extends StatelessWidget {
                 _scaffoldKey.currentState?.openDrawer();
               },
               onNotificationTap: () {
-                // Navigate to notifications
-              },
-              onQrTap: () {
-                // Open QR scanner
+                context.push('/notifications');
               },
               onUserTap: () {
-                // Open user profile
+                context.push('/account');
               },
             );
           },
@@ -59,7 +62,34 @@ class DashboardScreen extends StatelessWidget {
       body: BlocBuilder<WalletCubit, WalletState>(
         builder: (context, state) {
           if (state is DashboardInitial || state is DashboardLoading) {
-            return const Center(child: CircularProgressIndicator());
+            return SingleChildScrollView(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+              child: AppShimmer(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    // Skeleton Wallet Card
+                    const AppShimmerBox(width: double.infinity, height: 180),
+                    const SizedBox(height: 24),
+                    // Skeleton Services Header
+                    const AppShimmerBox(width: 100, height: 24),
+                    const SizedBox(height: 16),
+                    LayoutBuilder(
+                      builder: (context, constraints) {
+                        final double itemWidth = (constraints.maxWidth - 8) / 2;
+                        return Wrap(
+                          spacing: 8,
+                          runSpacing: 8,
+                          children: List.generate(6, (index) {
+                            return AppShimmerBox(width: itemWidth, height: 100);
+                          }),
+                        );
+                      },
+                    ),
+                  ],
+                ),
+              ),
+            );
           } else if (state is DashboardError) {
             return Center(
               child: Column(

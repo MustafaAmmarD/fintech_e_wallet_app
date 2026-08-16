@@ -79,7 +79,7 @@ class _BalanceCardSwiperState extends State<BalanceCardSwiper> {
     String getLabel() {
       switch (wallet.currency) {
         case 'USD': return 'رصيدي دولار';
-        case 'SAR': return 'رصيدي قطري/سعودي';
+        case 'SAR': return 'رصيدي سعودي';
         case 'YER':
         default: return 'رصيدي ر.ي';
       }

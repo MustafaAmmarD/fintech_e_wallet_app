@@ -36,6 +36,17 @@ class ApiClient {
 
     // Add the JWT interceptor
     dio.interceptors.add(_AuthInterceptor(_storage, dio));
+
+    // Optional: Log API calls in the debug console during development
+    // This helps diagnose exactly what the backend sends back
+    dio.interceptors.add(LogInterceptor(
+      request: true,
+      requestHeader: true,
+      requestBody: true,
+      responseHeader: false,
+      responseBody: true,
+      error: true,
+    ));
   }
 }
 

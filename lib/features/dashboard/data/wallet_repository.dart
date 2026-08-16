@@ -20,11 +20,7 @@ class WalletRepository {
       final List<dynamic> data = response.data;
       return data.map((json) => WalletModel.fromJson(json)).toList();
     } on DioException catch (e) {
-      if (e.type == DioExceptionType.connectionTimeout || 
-          e.type == DioExceptionType.connectionError) {
-        throw ApiException(message: 'تعذر الاتصال. تحقق من اتصالك بالإنترنت وخادم Render');
-      }
-      throw ApiException.fromResponse(e.response?.statusCode, e.response?.data);
+      throw ApiException.fromDioError(e);
     } catch (e) {
       throw ApiException(message: 'حدث خطأ أثناء جلب بيانات المحافظ: $e');
     }
@@ -58,7 +54,7 @@ class WalletRepository {
         (json) => TransactionModel.fromJson(json),
       );
     } on DioException catch (e) {
-      throw ApiException.fromResponse(e.response?.statusCode, e.response?.data);
+      throw ApiException.fromDioError(e);
     } catch (e) {
       throw ApiException(message: 'حدث خطأ أثناء جلب الحركات: $e');
     }

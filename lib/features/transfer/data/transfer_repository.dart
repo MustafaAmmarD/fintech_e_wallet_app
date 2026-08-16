@@ -21,11 +21,7 @@ class TransferRepository {
       );
       return TransferPreviewResponse.fromJson(response.data);
     } on DioException catch (e) {
-      if (e.type == DioExceptionType.connectionTimeout ||
-          e.type == DioExceptionType.connectionError) {
-        throw ApiException(message: 'تعذر الاتصال بالخادم');
-      }
-      throw ApiException.fromResponse(e.response?.statusCode, e.response?.data);
+      throw ApiException.fromDioError(e);
     } catch (e) {
       throw ApiException(message: 'خطأ أثناء معاينة التحويل: $e');
     }
@@ -45,9 +41,45 @@ class TransferRepository {
       );
       return TransferResult.fromJson(response.data);
     } on DioException catch (e) {
-      throw ApiException.fromResponse(e.response?.statusCode, e.response?.data);
+      throw ApiException.fromDioError(e);
     } catch (e) {
       throw ApiException(message: 'خطأ أثناء تنفيذ التحويل: $e');
+    }
+  }
+
+  /// Receive a pending transfer
+  Future<void> receiveTransfer(ReceiveTransferRequest request) async {
+    try {
+      final idempotencyKey = _uuid.v4();
+      await _apiClient.dio.post(
+        ApiConstants.transferReceive,
+        data: request.toJson(),
+        options: Options(
+          headers: {'Idempotency-Key': idempotencyKey},
+        ),
+      );
+    } on DioException catch (e) {
+      throw ApiException.fromDioError(e);
+    } catch (e) {
+      throw ApiException(message: 'خطأ أثناء استلام التحويل: $e');
+    }
+  }
+
+  /// Cancel a pending transfer
+  Future<void> cancelTransfer(CancelTransferRequest request) async {
+    try {
+      final idempotencyKey = _uuid.v4();
+      await _apiClient.dio.post(
+        ApiConstants.transferCancel,
+        data: request.toJson(),
+        options: Options(
+          headers: {'Idempotency-Key': idempotencyKey},
+        ),
+      );
+    } on DioException catch (e) {
+      throw ApiException.fromDioError(e);
+    } catch (e) {
+      throw ApiException(message: 'خطأ أثناء إلغاء التحويل: $e');
     }
   }
 }

@@ -45,6 +45,8 @@ class DrawerMenuSection extends StatelessWidget {
               context.push('/privacy');
             } else if (id == 'limits') {
               context.push('/limits');
+            } else if (id == 'invite') {
+              context.push('/invite');
             }
           },
         );

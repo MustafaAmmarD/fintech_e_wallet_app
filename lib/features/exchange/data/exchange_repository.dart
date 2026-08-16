@@ -19,7 +19,7 @@ class ExchangeRepository {
       final List<dynamic> data = response.data;
       return data.map((e) => ExchangeRateModel.fromJson(e)).toList();
     } on DioException catch (e) {
-      throw ApiException.fromResponse(e.response?.statusCode, e.response?.data);
+      throw ApiException.fromDioError(e);
     } catch (e) {
       throw ApiException(message: 'خطأ أثناء جلب أسعار الصرف: $e');
     }
@@ -42,7 +42,7 @@ class ExchangeRepository {
       );
       return ExchangeQuoteModel.fromJson(response.data);
     } on DioException catch (e) {
-      throw ApiException.fromResponse(e.response?.statusCode, e.response?.data);
+      throw ApiException.fromDioError(e);
     } catch (e) {
       throw ApiException(message: 'خطأ أثناء طلب تسعيرة الصرف: $e');
     }
@@ -62,7 +62,7 @@ class ExchangeRepository {
       );
       return ExchangeResultModel.fromJson(response.data);
     } on DioException catch (e) {
-      throw ApiException.fromResponse(e.response?.statusCode, e.response?.data);
+      throw ApiException.fromDioError(e);
     } catch (e) {
       throw ApiException(message: 'خطأ أثناء تنفيذ المصارفة: $e');
     }

@@ -7,6 +7,7 @@ import '../../../../core/theme/app_text_styles.dart';
 import '../data/transfer_models.dart';
 import '../logic/transfer_cubit.dart';
 import '../logic/transfer_state.dart';
+import 'package:go_router/go_router.dart';
 
 /// ============================================================
 /// TransferPreviewScreen — Fee Breakdown & Confirm
@@ -24,8 +25,8 @@ class TransferPreviewScreen extends StatelessWidget {
     return BlocListener<TransferCubit, TransferState>(
       listener: (context, state) {
         if (state is TransferSuccess) {
-          // Pop preview and let TransferScreen listener handle result
-          Navigator.of(context).pop();
+          // Navigate to result screen using GoRouter
+          context.go('/transfer/result', extra: state.result);
         } else if (state is TransferError) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(content: Text(state.message)),

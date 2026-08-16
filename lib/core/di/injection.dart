@@ -16,10 +16,15 @@ import '../../features/kyc/data/kyc_repository.dart';
 import '../../features/kyc/logic/kyc_cubit.dart';
 import '../../features/notifications/data/notification_repository.dart';
 import '../../features/notifications/logic/notification_badge_cubit.dart';
+import '../../features/notifications/logic/notifications_cubit.dart';
 import '../../features/settings/data/settings_repository.dart';
 import '../../features/settings/logic/settings_cubit.dart';
 import '../../features/transfer/data/transfer_repository.dart';
 import '../../features/transfer/logic/transfer_cubit.dart';
+import '../../features/referral/data/referral_repository.dart';
+import '../../features/referral/logic/referral_cubit.dart';
+import '../../features/withdrawal/data/withdrawal_repository.dart';
+import '../../features/withdrawal/logic/withdrawal_cubit.dart';
 
 /// ============================================================
 /// Dependency Injection — GetIt Service Locator
@@ -90,6 +95,12 @@ Future<void> setupDependencies() async {
   getIt.registerLazySingleton<BillRepository>(
     () => BillRepository(getIt<ApiClient>()),
   );
+  getIt.registerLazySingleton<ReferralRepository>(
+    () => ReferralRepository(getIt<ApiClient>()),
+  );
+  getIt.registerLazySingleton<WithdrawalRepository>(
+    () => WithdrawalRepository(getIt<ApiClient>()),
+  );
 
   // ── Feature Cubits (added in future phases) ─────────────
   // Phase 2: AuthCubit
@@ -105,8 +116,11 @@ Future<void> setupDependencies() async {
   getIt.registerFactory<HistoryCubit>(
     () => HistoryCubit(getIt<WalletRepository>()),
   );
-  getIt.registerFactory<NotificationBadgeCubit>(
+  getIt.registerLazySingleton<NotificationBadgeCubit>(
     () => NotificationBadgeCubit(getIt<NotificationRepository>()),
+  );
+  getIt.registerFactory<NotificationsCubit>(
+    () => NotificationsCubit(getIt<NotificationRepository>()),
   );
   // Phase 4: TransferCubit
   getIt.registerFactory<TransferCubit>(
@@ -127,6 +141,12 @@ Future<void> setupDependencies() async {
   // Phase G: BillCubit
   getIt.registerFactory<BillCubit>(
     () => BillCubit(getIt<BillRepository>()),
+  );
+  getIt.registerFactory<ReferralCubit>(
+    () => ReferralCubit(getIt<ReferralRepository>()),
+  );
+  getIt.registerFactory<WithdrawalCubit>(
+    () => WithdrawalCubit(getIt<WithdrawalRepository>(), getIt<WalletRepository>()),
   );
   // etc.
 }

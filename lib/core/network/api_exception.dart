@@ -8,6 +8,8 @@
 /// only needs to display `exception.message`.
 /// ============================================================
 
+import 'package:dio/dio.dart';
+
 class ApiException implements Exception {
   final String message;
   final int? statusCode;
@@ -61,9 +63,25 @@ class ApiException implements Exception {
   /// Create from a timeout error (common with Render cold-start)
   factory ApiException.timeout() {
     return ApiException(
-      message:
-          'انتهت مهلة الاتصال. الخادم قد يكون في وضع السكون، حاول مرة أخرى',
+      message: 'انتهت مهلة الاتصال. الخادم قد يكون في وضع السكون، حاول مرة أخرى',
     );
+  }
+
+  /// Create from a DioException centrally
+  factory ApiException.fromDioError(DioException e) {
+    if (e.type == DioExceptionType.connectionTimeout ||
+        e.type == DioExceptionType.receiveTimeout ||
+        e.type == DioExceptionType.sendTimeout) {
+      return ApiException.timeout();
+    } else if (e.type == DioExceptionType.connectionError) {
+      return ApiException(
+        message: 'تعذر الاتصال. تأكد من اتصالك بالإنترنت والخادم',
+      );
+    } else if (e.response != null) {
+      return ApiException.fromResponse(e.response?.statusCode, e.response?.data);
+    } else {
+      return ApiException(message: 'خطأ في الشبكة: ${e.message}');
+    }
   }
 
   /// Extract error message from response body

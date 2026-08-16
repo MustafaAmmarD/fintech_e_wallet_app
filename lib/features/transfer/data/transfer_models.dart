@@ -69,12 +69,52 @@ class TransferResult {
       transferId: json['transferId']?.toString() ?? json['id']?.toString() ?? '',
       status: json['status']?.toString() ?? 'COMPLETED',
       amount: (json['amount'] as num?)?.toDouble() ?? 0.0,
-      fee: (json['fee'] as num?)?.toDouble() ?? 0.0,
+      fee: ((json['fee'] ?? json['feeAmount']) as num?)?.toDouble() ?? 0.0,
       currency: json['currency']?.toString() ?? 'YER',
-      recipientName: json['recipientName']?.toString() ?? '',
+      recipientName: json['recipientName']?.toString() ?? json['recipientDisplayName']?.toString() ?? '',
       createdAt: json['createdAt'] != null
           ? DateTime.tryParse(json['createdAt'].toString()) ?? DateTime.now()
-          : DateTime.now(),
+          : json['completedAt'] != null
+              ? DateTime.tryParse(json['completedAt'].toString()) ?? DateTime.now()
+              : DateTime.now(),
     );
   }
+}
+
+/// Request payload for claiming a pending transfer
+class ReceiveTransferRequest {
+  final String transferNumber;
+  final String processNumber;
+
+  ReceiveTransferRequest({
+    required this.transferNumber,
+    required this.processNumber,
+  });
+
+  Map<String, dynamic> toJson() => {
+    'transferNumber': transferNumber,
+    'processNumber': processNumber,
+  };
+}
+
+/// Request payload for canceling a pending transfer
+class CancelTransferRequest {
+  final String transferNumber;
+  final String processNumber;
+  final String currency;
+  final String reason;
+
+  CancelTransferRequest({
+    required this.transferNumber,
+    required this.processNumber,
+    required this.currency,
+    required this.reason,
+  });
+
+  Map<String, dynamic> toJson() => {
+    'transferNumber': transferNumber,
+    'processNumber': processNumber,
+    'currency': currency,
+    'reason': reason,
+  };
 }

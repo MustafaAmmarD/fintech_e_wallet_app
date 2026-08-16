@@ -51,4 +51,46 @@ class TransferCubit extends Cubit<TransferState> {
   void reset() {
     emit(TransferInitial());
   }
+
+  Future<void> receiveTransfer({
+    required String transferNumber,
+    required String processNumber,
+  }) async {
+    emit(TransferClaiming());
+    try {
+      final request = ReceiveTransferRequest(
+        transferNumber: transferNumber,
+        processNumber: processNumber,
+      );
+      await _repository.receiveTransfer(request);
+      emit(TransferClaimSuccess());
+    } on ApiException catch (e) {
+      emit(TransferError(e.message));
+    } catch (e) {
+      emit(TransferError('حدث خطأ أثناء استلام التحويل'));
+    }
+  }
+
+  Future<void> cancelTransfer({
+    required String transferNumber,
+    required String processNumber,
+    required String currency,
+    required String reason,
+  }) async {
+    emit(TransferCanceling());
+    try {
+      final request = CancelTransferRequest(
+        transferNumber: transferNumber,
+        processNumber: processNumber,
+        currency: currency,
+        reason: reason,
+      );
+      await _repository.cancelTransfer(request);
+      emit(TransferCancelSuccess());
+    } on ApiException catch (e) {
+      emit(TransferError(e.message));
+    } catch (e) {
+      emit(TransferError('حدث خطأ أثناء إلغاء التحويل'));
+    }
+  }
 }

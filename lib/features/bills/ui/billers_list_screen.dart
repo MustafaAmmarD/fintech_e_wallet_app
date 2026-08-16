@@ -76,40 +76,47 @@ class _BillersListScreenState extends State<BillersListScreen> {
       );
     }
     
-    return ListView.builder(
-      padding: const EdgeInsets.all(16),
-      itemCount: billers.length,
-      itemBuilder: (context, index) {
-        final biller = billers[index];
-        return AppCard(
-          margin: const EdgeInsets.only(bottom: 12),
-          padding: EdgeInsets.zero,
-          child: ListTile(
-            contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-            leading: Container(
-              width: 48,
-              height: 48,
-              decoration: BoxDecoration(
-                color: AppColors.blueLight,
-                shape: BoxShape.circle,
-              ),
-              alignment: Alignment.center,
-              child: const Icon(FontAwesomeIcons.building, color: AppColors.primary, size: 20),
-            ),
-            title: Text(biller.name, style: AppTextStyles.bodySMSemiBold),
-            subtitle: Text(
-              'العملة المقبولة: ${biller.supportedCurrency}', 
-              style: AppTextStyles.bodyXS.copyWith(color: AppColors.textSecondary)
-            ),
-            trailing: const Icon(FontAwesomeIcons.chevronLeft, color: AppColors.textLight, size: 16),
-            onTap: () {
-              // Reset any previous bill preview state before creating a new form
-              context.read<BillCubit>().resetState();
-              context.push('/bills/form', extra: biller);
-            },
-          ),
-        );
+    return RefreshIndicator(
+      color: AppColors.accent,
+      onRefresh: () async {
+        context.read<BillCubit>().loadBillers();
       },
+      child: ListView.builder(
+        physics: const AlwaysScrollableScrollPhysics(),
+        padding: const EdgeInsets.all(16),
+        itemCount: billers.length,
+        itemBuilder: (context, index) {
+          final biller = billers[index];
+          return AppCard(
+            margin: const EdgeInsets.only(bottom: 12),
+            padding: EdgeInsets.zero,
+            child: ListTile(
+              contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+              leading: Container(
+                width: 48,
+                height: 48,
+                decoration: BoxDecoration(
+                  color: AppColors.blueLight,
+                  shape: BoxShape.circle,
+                ),
+                alignment: Alignment.center,
+                child: const Icon(FontAwesomeIcons.building, color: AppColors.primary, size: 20),
+              ),
+              title: Text(biller.name, style: AppTextStyles.bodySMSemiBold),
+              subtitle: Text(
+                'العملة المقبولة: ${biller.supportedCurrency}', 
+                style: AppTextStyles.bodyXS.copyWith(color: AppColors.textSecondary)
+              ),
+              trailing: const Icon(FontAwesomeIcons.chevronLeft, color: AppColors.textLight, size: 16),
+              onTap: () {
+                // Reset any previous bill preview state before creating a new form
+                context.read<BillCubit>().resetState();
+                context.push('/bills/form', extra: biller);
+              },
+            ),
+          );
+        },
+      ),
     );
   }
 

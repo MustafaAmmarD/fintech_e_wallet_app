@@ -78,7 +78,7 @@ class _CancelTabState extends State<CancelTab> {
             ),
           ),
           const SizedBox(height: 8),
-          _buildDropdown(
+          _buildBottomSheetSelector(
             value: _selectedCurrency,
             items: _currencies,
             hint: 'اختر العملة',
@@ -96,7 +96,7 @@ class _CancelTabState extends State<CancelTab> {
             ),
           ),
           const SizedBox(height: 8),
-          _buildDropdown(
+          _buildBottomSheetSelector(
             value: _selectedReason,
             items: _reasons,
             hint: 'اختر السبب',
@@ -115,45 +115,66 @@ class _CancelTabState extends State<CancelTab> {
     );
   }
 
-  Widget _buildDropdown({
+  Widget _buildBottomSheetSelector({
     required String? value,
     required List<String> items,
     required String hint,
     required ValueChanged<String?> onChanged,
   }) {
-    return DropdownButtonFormField<String>(
-      value: value,
-      items: items.map((String item) {
-        return DropdownMenuItem<String>(
-          value: item,
-          child: Text(
-            item,
-            style: AppTextStyles.bodySM.copyWith(
-              fontWeight: FontWeight.w600,
-              color: AppColors.primary,
-            ),
+    return GestureDetector(
+      onTap: () {
+        // Unfocus keyboard before showing bottom sheet
+        FocusScope.of(context).unfocus();
+        showModalBottomSheet(
+          context: context,
+          backgroundColor: AppColors.backgroundSecondary,
+          shape: const RoundedRectangleBorder(
+            borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
           ),
+          builder: (context) {
+            return SafeArea(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const SizedBox(height: 16),
+                  Container(
+                    width: 40,
+                    height: 4,
+                    decoration: BoxDecoration(
+                      color: AppColors.border,
+                      borderRadius: BorderRadius.circular(2),
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+                  Text(hint, style: AppTextStyles.headingMD),
+                  const SizedBox(height: 16),
+                  ...items.map((item) => ListTile(
+                        title: Text(item,
+                            style: AppTextStyles.bodyBase.copyWith(
+                              fontWeight: FontWeight.w600,
+                              color: value == item ? AppColors.accent : AppColors.primary,
+                            )),
+                        trailing: value == item
+                            ? const Icon(FontAwesomeIcons.circleCheck, color: AppColors.accent, size: 20)
+                            : null,
+                        onTap: () {
+                          onChanged(item);
+                          Navigator.pop(context);
+                        },
+                      )),
+                  const SizedBox(height: 24),
+                ],
+              ),
+            );
+          },
         );
-      }).toList(),
-      onChanged: onChanged,
-      icon: const Icon(FontAwesomeIcons.chevronDown, size: 14, color: AppColors.textLight),
-      decoration: InputDecoration(
-        hintText: hint,
-        hintStyle: AppTextStyles.bodySM.copyWith(color: AppColors.textLight),
-        filled: true,
-        fillColor: AppColors.white,
-        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: AppColors.border),
-        ),
-        enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: AppColors.border),
-        ),
-        focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: AppColors.accent, width: 1.5),
+      },
+      child: AppTextField(
+        hint: value ?? hint,
+        readOnly: true, // Prevents keyboard from popping up
+        suffixIcon: const Padding(
+          padding: EdgeInsets.all(14.0),
+          child: Icon(FontAwesomeIcons.chevronDown, size: 14, color: AppColors.textLight),
         ),
       ),
     );

@@ -4,6 +4,7 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_text_styles.dart';
 import '../../../../core/l10n/generated/app_localizations.dart';
+import '../../../../core/widgets/app_empty_state.dart';
 
 import '../../data/models/transaction_model.dart';
 
@@ -74,25 +75,10 @@ class RecentTransactions extends StatelessWidget {
 
   Widget _buildEmptyState(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    return Padding(
-      padding: const EdgeInsets.all(32),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          const Icon(
-            FontAwesomeIcons.folderOpen,
-            color: AppColors.border,
-            size: 48,
-          ),
-          const SizedBox(height: 8),
-          Text(
-            l10n.noData,
-            style: AppTextStyles.bodySM.copyWith(
-              color: AppColors.textSecondary,
-            ),
-          ),
-        ],
-      ),
+    return AppEmptyState(
+      icon: FontAwesomeIcons.folderOpen,
+      title: l10n.noData,
+      subtitle: 'لم تقم بأي عمليات مالية حتى الآن',
     );
   }
 
@@ -112,43 +98,65 @@ class RecentTransactions extends StatelessWidget {
         final iconColor = isPositive ? AppColors.success : AppColors.error;
         final amountPrefix = isPositive ? '+' : '-';
 
-        return ListTile(
-          contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-          leading: Container(
-            width: 40,
-            height: 40,
-            decoration: BoxDecoration(
-              color: iconColor.withOpacity(0.1),
-              shape: BoxShape.circle,
-            ),
-            alignment: Alignment.center,
-            child: Icon(icon, color: iconColor, size: 16),
-          ),
-          title: Text(
-            tx.description,
-            style: AppTextStyles.bodySM.copyWith(fontWeight: FontWeight.w600),
-          ),
-          subtitle: Text(
-            '${tx.createdAt.year}-${tx.createdAt.month.toString().padLeft(2, '0')}-${tx.createdAt.day.toString().padLeft(2, '0')}',
-            style: AppTextStyles.bodyXS.copyWith(color: AppColors.textLight),
-          ),
-          trailing: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            crossAxisAlignment: CrossAxisAlignment.end,
-            children: [
-              Text(
-                '$amountPrefix${tx.amount.toStringAsFixed(2)}',
-                style: AppTextStyles.bodySM.copyWith(
-                  fontWeight: FontWeight.w700,
-                  color: isPositive ? AppColors.success : AppColors.primary,
-                  fontFamily: 'Inter',
+        return InkWell(
+          onTap: () {
+            // Add navigation to transaction detail if needed
+          },
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Container(
+                  width: 40,
+                  height: 40,
+                  decoration: BoxDecoration(
+                    color: iconColor.withOpacity(0.1),
+                    shape: BoxShape.circle,
+                  ),
+                  alignment: Alignment.center,
+                  child: Icon(icon, color: iconColor, size: 16),
                 ),
-              ),
-              Text(
-                tx.currency,
-                style: AppTextStyles.bodyXS.copyWith(color: AppColors.textLight),
-              ),
-            ],
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text(
+                        tx.description,
+                        style: AppTextStyles.bodySM.copyWith(fontWeight: FontWeight.w600),
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        '${tx.createdAt.year}-${tx.createdAt.month.toString().padLeft(2, '0')}-${tx.createdAt.day.toString().padLeft(2, '0')}',
+                        style: AppTextStyles.bodyXS.copyWith(color: AppColors.textLight),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    Text(
+                      '$amountPrefix${tx.amount.toStringAsFixed(2)}',
+                      style: AppTextStyles.bodySM.copyWith(
+                        fontWeight: FontWeight.w700,
+                        color: isPositive ? AppColors.success : AppColors.primary,
+                        fontFamily: 'Inter',
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      tx.currency,
+                      style: AppTextStyles.bodyXS.copyWith(color: AppColors.textLight),
+                    ),
+                  ],
+                ),
+              ],
+            ),
           ),
         );
       },

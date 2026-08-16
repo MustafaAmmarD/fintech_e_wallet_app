@@ -57,14 +57,14 @@ class TransferBottomSheet extends StatelessWidget {
                 // Options
                 _buildOption(
                   context,
-                  title: 'عميل ون كاش',
+                  title: 'عميل محفظتي',
                   icon: FontAwesomeIcons.userCheck,
                   onTap: () {
                     context.pop();
                     context.push('/transfer'); // Will navigate to TransferScreen later
                   },
                 ),
-                _buildOption(
+               /* _buildOption(
                   context,
                   title: 'شبكات محلية',
                   icon: FontAwesomeIcons.networkWired,
@@ -72,17 +72,17 @@ class TransferBottomSheet extends StatelessWidget {
                     context.pop();
                     // Local network routing
                   },
-                ),
+                ),*/
                 _buildOption(
                   context,
                   title: 'لغير العملاء',
                   icon: FontAwesomeIcons.users,
                   onTap: () {
                     context.pop();
-                    // Non-clients routing
+                    context.push('/transfer'); 
                   },
                 ),
-                _buildOption(
+              /*  _buildOption(
                   context,
                   title: 'مصارفة',
                   icon: FontAwesomeIcons.rightLeft,
@@ -91,10 +91,10 @@ class TransferBottomSheet extends StatelessWidget {
                     context.push('/exchange'); // Will navigate to ExchangeScreen later
                   },
                   showBottomBorder: false,
-                ),
+                ),*/
                 
                 // Extra padding at the bottom
-                const SizedBox(height: 24),
+              //  const SizedBox(height: 24),
               ],
             ),
 

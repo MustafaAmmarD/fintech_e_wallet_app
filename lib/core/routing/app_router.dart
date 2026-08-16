@@ -32,6 +32,8 @@ import '../../features/auth/ui/register_screen.dart';
 import '../../features/auth/ui/splash_screen.dart';
 
 import '../../features/dashboard/ui/dashboard_screen.dart';
+
+import '../../features/withdrawal/ui/withdrawal_screen.dart';
 import '../../features/transfer/ui/transfer_screen.dart';
 import '../../features/settings/ui/account_details_screen.dart';
 import '../../features/settings/ui/security_screen.dart';
@@ -55,6 +57,10 @@ import '../../features/kyc/ui/kyc_screen.dart';
 import '../../features/notifications/logic/notification_badge_cubit.dart';
 import '../../features/settings/logic/settings_cubit.dart';
 import '../../features/transfer/logic/transfer_cubit.dart';
+import '../../features/transfer/ui/transfer_result_screen.dart';
+import '../../features/transfer/data/transfer_models.dart';
+import '../../features/referral/ui/invite_friend_screen.dart';
+import '../../features/notifications/ui/notifications_screen.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../di/injection.dart';
 
@@ -107,19 +113,26 @@ class AppRouter {
             BlocProvider<WalletCubit>(
               create: (context) => getIt<WalletCubit>()..loadDashboardData(),
             ),
-            BlocProvider<NotificationBadgeCubit>(
-              create: (context) => getIt<NotificationBadgeCubit>()..loadUnreadCount(),
+            BlocProvider<NotificationBadgeCubit>.value(
+              value: getIt<NotificationBadgeCubit>()..loadUnreadCount(),
             ),
           ],
-          child: DashboardScreen(),
+          child: const DashboardScreen(),
         ),
       ),
       GoRoute(
         path: history,
         builder: (context, state) {
           final walletId = state.extra as String;
-          return BlocProvider<HistoryCubit>(
-            create: (_) => getIt<HistoryCubit>()..loadInitialHistory(walletId),
+          return MultiBlocProvider(
+            providers: [
+              BlocProvider<HistoryCubit>(
+                create: (_) => getIt<HistoryCubit>()..loadInitialHistory(walletId),
+              ),
+              BlocProvider<TransferCubit>(
+                create: (_) => getIt<TransferCubit>(),
+              ),
+            ],
             child: const TransactionHistoryScreen(),
           );
         },
@@ -128,10 +141,26 @@ class AppRouter {
       // ── Features ──────────────────────────────────────
       GoRoute(
         path: transfer,
-        builder: (context, state) => BlocProvider<TransferCubit>(
-          create: (context) => getIt<TransferCubit>(),
+        builder: (context, state) => MultiBlocProvider(
+          providers: [
+            BlocProvider<TransferCubit>(
+              create: (context) => getIt<TransferCubit>(),
+            ),
+            BlocProvider<WalletCubit>(
+              create: (context) => getIt<WalletCubit>()..loadDashboardData(),
+            ),
+          ],
           child: const TransferScreen(),
         ),
+        routes: [
+          GoRoute(
+            path: 'result',
+            builder: (context, state) {
+              final result = state.extra as TransferResult;
+              return TransferResultScreen(result: result);
+            },
+          ),
+        ],
       ),
       GoRoute(
         path: account,
@@ -199,9 +228,11 @@ class AppRouter {
       ),
       GoRoute(
         path: notifications,
-        builder:
-            (context, state) =>
-                const _PlaceholderScreen(title: 'Notifications'),
+        builder: (context, state) => const NotificationsScreen(), // Cubit is provided inside the screen
+      ),
+      GoRoute(
+        path: inviteFriend,
+        builder: (context, state) => const InviteFriendScreen(),
       ),
 
       // ── Settings ──────────────────────────────────────
@@ -231,7 +262,14 @@ class AppRouter {
       ),
       GoRoute(
         path: '/receive',
-        builder: (context, state) => const ReceiveTransferScreen(),
+        builder: (context, state) => BlocProvider<TransferCubit>(
+          create: (_) => getIt<TransferCubit>(),
+          child: const ReceiveTransferScreen(),
+        ),
+      ),
+      GoRoute(
+        path: '/withdrawal',
+        builder: (context, state) => const WithdrawalScreen(),
       ),
     ],
   );

@@ -52,8 +52,8 @@ class UserProfileModel {
       accountNumber: json['accountNumber']?.toString(),
       referralCode: json['referralCode']?.toString(),
       showFullName: json['showFullName'] as bool? ?? true,
-      accountStatus: json['accountStatus']?.toString(),
-      kycStatus: json['kycStatus']?.toString(),
+      accountStatus: json['accountStatus']?.toString() ?? json['account_status']?.toString() ?? json['status']?.toString(),
+      kycStatus: json['kycStatus']?.toString() ?? json['kyc_status']?.toString(),
       role: json['role']?.toString(),
       createdAt: json['createdAt'] != null ? DateTime.tryParse(json['createdAt']) : null,
     );

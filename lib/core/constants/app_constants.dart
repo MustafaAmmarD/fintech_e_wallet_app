@@ -11,10 +11,10 @@ class ApiConstants {
   ApiConstants._();
 
   /// Base URL for the Spring Boot backend
-  /// (Currently testing locally via Wi-Fi)
-  static const String baseUrl = 'http://192.168.1.11:8080/api/v1';
+  /// (Laptop IP on mobile hotspot)
+  static const String baseUrl = 'http://10.129.22.117:8080/api/v1';
 
-  /// Connection timeout (50s because Render cold-starts take ~30-50s)
+  /// Connection timeout (50s because Render cold-starts take ~30-i50s)
   static const Duration connectTimeout = Duration(seconds: 50);
 
   /// Receive timeout
@@ -35,6 +35,8 @@ class ApiConstants {
   static const String transferPreview = '/transfers/preview';
   static const String transferExecute = '/transfers/execute';
   static const String transferHistory = '/transfers/history';
+  static const String transferReceive = '/transfers/receive';
+  static const String transferCancel = '/transfers/cancel';
 
   // ── Bill Endpoints ──────────────────────────────────────
   static const String billers = '/bills/billers';

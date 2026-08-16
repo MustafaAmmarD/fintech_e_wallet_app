@@ -66,19 +66,7 @@ class AuthRepository {
         }
       }
     } on DioException catch (e) {
-      if (e.type == DioExceptionType.connectionTimeout ||
-          e.type == DioExceptionType.receiveTimeout ||
-          e.type == DioExceptionType.sendTimeout) {
-        throw ApiException.timeout();
-      } else if (e.type == DioExceptionType.connectionError) {
-        throw ApiException(
-          message: 'تعذر الاتصال بالخادم. تأكد من تشغيل الخادم وعنوان الـ IP',
-        );
-      } else if (e.response != null) {
-        throw ApiException.fromResponse(e.response?.statusCode, e.response?.data);
-      } else {
-        throw ApiException(message: 'خطأ في الشبكة: ${e.message}');
-      }
+      throw ApiException.fromDioError(e);
     } catch (e) {
       throw ApiException(message: 'خطأ غير متوقع: $e');
     }
@@ -116,7 +104,7 @@ class AuthRepository {
 
       await _apiClient.dio.post(ApiConstants.register, data: data);
     } on DioException catch (e) {
-      throw ApiException.fromResponse(e.response?.statusCode, e.response?.data);
+      throw ApiException.fromDioError(e);
     } catch (e) {
       throw ApiException(message: 'حدث خطأ غير متوقع أثناء إنشاء الحساب');
     }

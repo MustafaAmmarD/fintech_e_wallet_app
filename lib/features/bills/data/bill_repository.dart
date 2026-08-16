@@ -22,7 +22,7 @@ class BillRepository {
       final List<dynamic> data = response.data;
       return data.map((json) => BillerModel.fromJson(json)).toList();
     } on DioException catch (e) {
-      throw ApiException.fromResponse(e.response?.statusCode, e.response?.data);
+      throw ApiException.fromDioError(e);
     } catch (e) {
       throw ApiException(message: 'حدث خطأ أثناء جلب قائمة المفوترين: $e');
     }
@@ -37,7 +37,7 @@ class BillRepository {
       );
       return BillPreviewResponse.fromJson(response.data);
     } on DioException catch (e) {
-      throw ApiException.fromResponse(e.response?.statusCode, e.response?.data);
+      throw ApiException.fromDioError(e);
     } catch (e) {
       throw ApiException(message: 'حدث خطأ أثناء معاينة سداد الفاتورة: $e');
     }
@@ -58,7 +58,7 @@ class BillRepository {
       );
       return BillExecutionResult.fromJson(response.data);
     } on DioException catch (e) {
-      throw ApiException.fromResponse(e.response?.statusCode, e.response?.data);
+      throw ApiException.fromDioError(e);
     } catch (e) {
       throw ApiException(message: 'حدث خطأ أثناء سداد الفاتورة: $e');
     }
@@ -71,7 +71,7 @@ class BillRepository {
       final List<dynamic> data = response.data;
       return data.map((json) => BillExecutionResult.fromJson(json)).toList();
     } on DioException catch (e) {
-      throw ApiException.fromResponse(e.response?.statusCode, e.response?.data);
+      throw ApiException.fromDioError(e);
     } catch (e) {
       throw ApiException(message: 'حدث خطأ أثناء جلب السجل: $e');
     }

@@ -47,3 +47,15 @@ class TransferError extends TransferState {
   @override
   List<Object?> get props => [message];
 }
+
+/// Claiming a pending transfer
+class TransferClaiming extends TransferState {}
+
+/// Successfully claimed a pending transfer
+class TransferClaimSuccess extends TransferState {}
+
+/// Canceling a pending transfer
+class TransferCanceling extends TransferState {}
+
+/// Successfully canceled a pending transfer
+class TransferCancelSuccess extends TransferState {}
